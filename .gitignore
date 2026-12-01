@@ -1,0 +1,18 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+build/
+dist/
+*.egg-info/
+out/
+samples/
+*.vtmodel
+imagehandler_error.log
+
+# Windows reserved device names that can appear in a directory listing
+nul
+NUL
+
+# downloaded face-tracking model (see `imagehandler fetch-model`)
+assets/models/*.task

@@ -1,0 +1,19 @@
+# Core runtime (required for all three tools).
+# Verified installable on CPython 3.14 / Windows x64.
+PySide6>=6.10,<7
+numpy>=2.0
+Pillow>=10.3
+opencv-python>=4.10
+scipy>=1.14
+psd-tools>=1.10
+# GPU renderer (optional at runtime: falls back to software automatically)
+moderngl>=5.10
+
+# Tracking. MediaPipe 1.2.x ships as a pure "py3-none-win_amd64" wheel and
+# provides the FaceLandmarker Tasks API (478 landmarks + blendshapes).
+mediapipe>=1.0,<2
+
+# Headless testing
+pytest>=8
+
+# Optional extras: see requirements-cam.txt and requirements-audio.txt

@@ -1,0 +1,3 @@
+# Optional: microphone amplitude lip-sync fallback (used when MediaPipe is
+# unavailable, or as an additive boost to mouth opening).
+sounddevice>=0.5

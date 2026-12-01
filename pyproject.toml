@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "imagehandler"
+version = "0.1.0"
+description = "2D Animated Imagehandler: character extraction, PSD layer ordering, and a live VTuber rigging studio"
+requires-python = ">=3.12"
+
+[project.scripts]
+imagehandler = "imagehandler.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["imagehandler*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

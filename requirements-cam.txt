@@ -1,0 +1,8 @@
+# Optional: direct virtual-camera output from the Live Canvas (Tool 3).
+# pyvirtualcam writes to a virtual camera device. On Windows this REQUIRES the
+# OBS virtual-camera driver to be installed (OBS Studio bundles it, installed
+# by the OBS installer; the dshow filter lives under
+#   C:\Program Files\OBS Studio\data\obs-plugins\win-dshow\virtualcam_filter
+# without it, pyvirtualcam.open() raises and the app falls back to the
+# transparent/chroma window capture used with OBS Game/Window Capture.
+pyvirtualcam>=0.13
