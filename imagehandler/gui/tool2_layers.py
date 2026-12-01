@@ -262,7 +262,19 @@ class LayersWindow(QMainWindow):
                 from .tool1_extract import load_document
 
                 document = load_document(Path(path))
-                layer = Layer.from_rgba("Layer 1", document.rgba_composite())
+                # ``Document`` keeps RGB plus an optional alpha hint rather than
+                # a single RGBA buffer, so rebuild the layer from those.
+                rgba = np.dstack(
+                    [
+                        document.rgb,
+                        (
+                            document.alpha_hint.astype(np.uint8) * 255
+                            if document.alpha_hint is not None
+                            else np.full(document.size[::-1], 255, np.uint8)
+                        ),
+                    ]
+                )
+                layer = Layer.from_rgba(Path(path).stem, rgba)
                 assembly = Assembly(document.size, [layer], source=path)
         except Exception as exc:
             QMessageBox.critical(self, "Could not open", str(exc))

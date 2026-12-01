@@ -252,8 +252,10 @@ committed.
 
 ## Notes and known limits
 
-- PSD scope: RGB 8-bit, normal blend. Groups are flattened; layer masks are
-  applied to pixels while reading.
+- PSD scope: RGB 8-bit. Blend modes, clipping masks and layer masks are read,
+  written and rendered; groups are flattened on import and rebuilt per part
+  folder on Cubism export. Adjustment layers, smart objects and layer effects
+  are not written back out.
 - Layers are stored canvas-sized (a layer's alpha doubles as a split mask, and
   compositing is plain numpy), while `Layer.source_rect` remembers where the
   layer sat in the source document. Writing a PSD restores that exact rectangle
@@ -288,3 +290,7 @@ committed.
   tracker was verified end to end against the real model on a drawn face.
 - No virtual-camera driver is installed on the development machine, so the
   `pyvirtualcam` path is exercised only for its failure message.
+
+## License
+
+MIT — see [LICENSE](LICENSE).

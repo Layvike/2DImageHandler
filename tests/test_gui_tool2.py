@@ -153,3 +153,47 @@ def test_add_cutout_to_an_existing_document(app, character_psd, scene_png):
     message = window.statusBar().currentMessage()
     assert "placed at the top-left" in message, message
     assert len(window.assembly.layers) == 18
+
+
+def test_opening_a_plain_image_makes_one_layer(app, tmp_path):
+    """Regression: this raised AttributeError on ``rgba_composite``.
+
+    Tool 2 can open a PNG/JPG as well as a PSD. ``Document`` holds RGB plus an
+    optional alpha hint, not an RGBA buffer, so the layer has to be rebuilt
+    from those two.
+    """
+    from PIL import Image
+
+    from imagehandler.gui.tool2_layers import LayersWindow
+
+    path = tmp_path / "photo.png"
+    Image.new("RGB", (120, 90), (200, 120, 60)).save(path)
+
+    window = LayersWindow()
+    window.open_file(str(path))
+    assert window.assembly is not None
+    assert len(window.assembly.layers) == 1
+    layer = window.assembly.layers[0]
+    assert layer.name == "photo"
+    assert window.assembly.size == (120, 90)
+    # An opaque image keeps full alpha, so the whole canvas is the layer.
+    assert layer.bbox == (0, 0, 120, 90)
+    assert int(layer.img[..., 3].min()) == 255
+
+
+def test_opening_a_transparent_png_keeps_its_shape(app, tmp_path):
+    from PIL import Image
+
+    from imagehandler.gui.tool2_layers import LayersWindow
+
+    rgba = np.zeros((100, 80, 4), np.uint8)
+    rgba[20:60, 10:50] = (30, 200, 90, 255)
+    path = tmp_path / "cut.png"
+    Image.fromarray(rgba, "RGBA").save(path)
+
+    window = LayersWindow()
+    window.open_file(str(path))
+    assert window.assembly is not None
+    layer = window.assembly.layers[0]
+    # The alpha hint becomes the layer's transparency, so the bounds are the art.
+    assert layer.bbox == (10, 20, 50, 60)

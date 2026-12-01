@@ -7,6 +7,9 @@ name = "imagehandler"
 version = "0.1.0"
 description = "2D Animated Imagehandler: character extraction, PSD layer ordering, and a live VTuber rigging studio"
 requires-python = ">=3.12"
+license = "MIT"
+license-files = ["LICENSE"]
+readme = "README.md"
 
 [project.scripts]
 imagehandler = "imagehandler.cli:main"
