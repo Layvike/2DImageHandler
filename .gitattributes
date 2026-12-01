@@ -1,0 +1,23 @@
+# Normalise line endings in the repository: files are stored with LF and
+# checked out with the platform's convention. Without this, a Linux or macOS
+# contributor's editor rewrites every file on the first save.
+* text=auto eol=lf
+
+# Windows-only launcher. Stored with CRLF so it also works if the working copy
+# is produced by a tool that ignores core.autocrlf.
+*.bat text eol=crlf
+
+# Python, docs and config are LF everywhere.
+*.py    text eol=lf
+*.toml  text eol=lf
+*.txt   text eol=lf
+*.md    text eol=lf
+
+# Binary assets: never diff, merge or convert them.
+*.ico  binary
+*.png  binary
+*.task binary
+
+# Generated and third-party content that must not be reported as source.
+samples/** export-ignore
+.venv/**   export-ignore
